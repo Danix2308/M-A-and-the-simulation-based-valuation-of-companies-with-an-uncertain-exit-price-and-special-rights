@@ -1,0 +1,56 @@
+{
+  "name": "textitai_case_study",
+  "simulations": 250000,
+  "seed": 12345,
+  "risk_diversification_factor": 0.5,
+  "market": {
+    "risk_free_rate": 0.03,
+    "expected_market_return": 0.08,
+    "market_return_std": 0.2,
+    "years": 5
+  },
+  "operating": {
+    "revenue_0": 15.0,
+    "planned_revenue_t": 25.0,
+    "sales_growth_start": 0.2,
+    "sales_growth_terminal": 0.02,
+    "sales_growth_cv": 0.25,
+    "ebit_margin_0": -0.01,
+    "ebit_margin_long_run": 0.075,
+    "ebit_margin_reversion": 0.5,
+    "ebit_margin_sigma_start": 0.03,
+    "ebit_margin_sigma_terminal": 0.01,
+    "ebit_margin_sigma_multiplier": 2.0,
+    "equity_0": 1.5,
+    "debt_0": 6.0,
+    "interest_rate_debt": 0.051,
+    "exit_multiple_min": 6.0,
+    "exit_multiple_mode": 8.0,
+    "exit_multiple_max": 11.0
+  },
+  "lambda": {
+    "std": 0.49,
+    "semi_std": 0.6
+  },
+  "equation9_investors": [
+    {
+      "name": "venture_capital_equation9",
+      "investment": 1.0,
+      "share": 0.67
+    }
+  ],
+  "waterfall_rights": [
+    {
+      "name": "venture_capital_waterfall",
+      "liquidation_preference": 1.0,
+      "residual_share": 0.5,
+      "priority": 0
+    },
+    {
+      "name": "founder_waterfall",
+      "liquidation_preference": 0.0,
+      "residual_share": 0.5,
+      "priority": 1
+    }
+  ]
+}

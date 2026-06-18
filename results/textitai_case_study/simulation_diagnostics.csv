@@ -1,0 +1,2 @@
+mean,std,semi_std,p05,p15,p50,p85,p95,zero_exit_probability,terminal_negative_equity_probability,ever_negative_equity_probability,lambda_std,lambda_semi_std
+9.69302534559654,7.994347991867507,5.083197755855727,0.0,0.0,8.765824553207992,18.383676381446108,24.294694925872168,0.16414,0.064292,0.148988,0.49,0.6

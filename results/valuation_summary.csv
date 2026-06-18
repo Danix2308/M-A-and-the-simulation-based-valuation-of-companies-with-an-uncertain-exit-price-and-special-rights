@@ -1,0 +1,9 @@
+scenario,name,expected_cash_flow,risk_measure,lambda_risk,risk_diversification_factor,risk_free_rate,years,present_value
+printed_inputs,company_std,8.138482527681699,5.131042257642774,0.49,0.5,0.03,5,5.935936399435461
+printed_inputs,company_semi_std,8.138482527681699,3.422931747367439,0.6,0.5,0.03,5,6.134531221847292
+printed_inputs,investor_ii_generic_eq9,5.460617301066001,2.2817775376790603,0.6,0.5,0.03,5,4.1198920476559495
+printed_inputs,investor_i_generic_residual,2.6778652266156975,1.1421483880442258,0.6,0.5,0.03,5,2.014381898096442
+moment_matched_to_paper_figures,company_std,9.711211567548187,8.009312161181239,0.49,0.5,0.03,5,6.684295163538259
+moment_matched_to_paper_figures,company_semi_std,9.711211567548187,5.095330052968891,0.6,0.5,0.03,5,7.0583934662718955
+moment_matched_to_paper_figures,investor_ii_generic_eq9,6.513906520012447,3.4059892857911223,0.6,0.5,0.03,5,4.737542101587486
+moment_matched_to_paper_figures,investor_i_generic_residual,3.1973050475357394,1.689998762522901,0.6,0.5,0.03,5,2.3206810869149694
