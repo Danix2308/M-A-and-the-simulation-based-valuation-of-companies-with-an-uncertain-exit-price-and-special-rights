@@ -56,6 +56,41 @@ the deterministic planned path hits that value exactly. The paper also reports
 `0.9%` cumulative insolvency without disclosing the internal solvency/rating
 rule, so the outputs include zero-exit and negative-equity diagnostics.
 
+## Data Needed
+
+The engine does not need a giant market dataset to run. It needs a clean JSON
+case file with operating assumptions, market-risk assumptions, exit-multiple
+assumptions, and investor contract terms. The raw sources below are used to
+estimate those inputs.
+
+| Data | Why the engine needs it | Where to find it |
+| --- | --- | --- |
+| Target-company revenue history and management revenue plan | Estimate starting revenue, sales-growth path, and the terminal revenue plan | Private company financial statements, data room exports, SEC EDGAR for public targets, or Compustat if available |
+| EBIT or operating income | Estimate EBIT margin and margin volatility / mean reversion | Private financial statements, SEC EDGAR XBRL Company Facts, Compustat, or manually cleaned accounting exports |
+| Debt and cash | Convert enterprise exit value into equity exit value | Balance sheet from private financial statements, SEC EDGAR, Compustat, or company data room |
+| Tax rate, capital employed, depreciation / investment assumptions | Drive the paper's operating recursion for EBT, capital employed, equity, and debt | Company statements, deal model, management forecast, or analyst assumptions |
+| Peer-company market cap | Build comparable-company enterprise values | Yahoo Finance, Nasdaq, Alpha Vantage, Bloomberg, Capital IQ, or other market-data vendors |
+| Peer-company debt, cash, EBIT, EBITDA | Calculate EV/EBIT or EV/EBITDA multiples | SEC EDGAR, Yahoo fundamentals, Compustat, Capital IQ, PitchBook, or Bloomberg |
+| Exit multiple distribution | Simulate uncertain terminal exit price | Peer-company EV/EBIT or EV/EBITDA multiples; Damodaran industry datasets are a useful public cross-check |
+| Risk-free rate and market-return assumptions | Estimate the incomplete-replication risk price used in the valuation equation | FRED, OECD, central-bank yield data, or a market index return history |
+| Industry classification for peers | Choose comparable companies consistently | SEC SIC, NAICS, GICS from Compustat/Capital IQ, PitchBook industry tags, or manual peer screening |
+| Investor contract terms | Value special rights and liquidity preferences | Term sheet, shareholders' agreement, or manually entered cap-table assumptions |
+
+Useful public starting points:
+
+- SEC EDGAR APIs: `https://www.sec.gov/search-filings/edgar-application-programming-interfaces`
+- FRED macro and rate data: `https://fred.stlouisfed.org/`
+- Damodaran industry datasets: `https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html`
+- Yahoo Finance market data: `https://finance.yahoo.com/`
+- Alpha Vantage: `https://www.alphavantage.co/`
+- OECD Data Explorer: `https://data-explorer.oecd.org/`
+
+Paid or restricted sources such as Compustat, Capital IQ, PitchBook, and
+Bloomberg can replace the public sources if you have access. For a private
+target, the most important inputs are usually not downloadable: they must come
+from the company's financial statements, management forecast, debt schedule,
+cap table, and investor-rights documents.
+
 ## Run
 
 To reproduce the paper case-study comparison from this folder:
